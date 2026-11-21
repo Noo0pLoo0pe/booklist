@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.db
+.env
+.pytest_cache/
+.git/
+.idea/
+tests/
+学习笔记.md
+学习总表_执行版.md

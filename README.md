@@ -39,17 +39,18 @@ python -m uvicorn main:app --reload
 
 | 方法 | 路径 | 说明 | 鉴权 |
 |---|---|---|---|
-| POST | `/users` | 注册 | ❌ |
+| POST | `/users` | 注册（用户名重复返回 409） | ❌ |
 | POST | `/auth/login` | 登录，换取 token（有效期 30 分钟） | ❌ |
 | GET | `/auth/me` | 当前登录用户 | ✅ |
 | POST | `/books` | 新建书 | ✅ |
 | GET | `/books` | 我的书架（搜索 + 筛选 + 分页） | ✅ |
-| GET | `/books/{book_id}` | 书详情 | ❌ |
+| GET | `/books/{book_id}` | 书详情（只能看自己的，他人的返回 404） | ✅ + 本人 |
 | PATCH | `/books/{book_id}` | 局部更新 | ✅ + 本人 |
 | DELETE | `/books/{book_id}` | 删除 | ✅ + 本人 |
-| GET | `/users/{user_id}/books` | 某个用户的公开书架 | ❌ |
 
 列表接口统一返回 `{"total": 3, "books": [...]}`；`total` 是过滤后的总条数，不是本页条数。
+
+**隔离规则**：所有涉及书的读写都按 `owner_id` 过滤，别人的书一律当作"不存在"（返回 404 而不是 403，避免通过状态码探测 id）。
 
 ## 目录结构
 

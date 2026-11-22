@@ -72,13 +72,16 @@ def read_book_list(
     return {"total": total, "books": rows}
 
 
+# 详情：登录用户根据 id 获取自己的书
 @router.get("/{book_id}", response_model=BookOut)
 def get_book(
     db: Annotated[Session, Depends(get_db)],
     book_id: Annotated[int, Path(ge=1)],
+    user: Annotated[User, Depends(get_current_user)]
 ):
     book = db.get(Book, book_id)
-    if book is None:
+    # 不存在 和 不是自己的，都返回 404：不让别人从状态码差异探测出 id 是否存在
+    if book is None or book.owner_id != user.id:
         raise HTTPException(status_code=404, detail=f"图书 id={book_id} 不存在")
     return book
 

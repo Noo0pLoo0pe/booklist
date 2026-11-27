@@ -15,18 +15,18 @@ class Book(Base):
     author: Mapped[str] = mapped_column(String(30))
     status: Mapped[str] = mapped_column(String(20), default="想读")
     #  创建时间, 默认当前时间, 时区为 utc, 创建实例时自动生成
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda : datetime.now(timezone.utc))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda : datetime.now(timezone.utc))
 
     # 上面的都是 书 本身的属性， 接下来是第二阶段， 每本 书 都有自己的主人
     # 这里的 索引 是一个加速查询的工具， 但是会增加写入的开销， 可以计入笔记
-    owner_id: Mapped[int] = mapped_column(ForeignKey("user.id"), index=True)  # 外键，关联 user 表的 id 列，不能为空，加索引。
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)  # 外键，关联 users 表的 id 列，不能为空，加索引。
 
     owner: Mapped["User"] = relationship(back_populates="books")
 
 
 # 定义 User 表
 class User(Base):
-    __tablename__ = "user"
+    __tablename__ = "users"
 
     # 第二阶段， 用户
     id: Mapped[int] = mapped_column(primary_key=True)

@@ -1,6 +1,9 @@
+# requirements.txt 是依赖清单，pip install -r requirements.txt 照着它一键装齐。
+
 fastapi
 uvicorn[standard]
 sqlalchemy
+psycopg[binary]
 pwdlib[argon2]
 pyjwt
 python-dotenv

@@ -2,16 +2,14 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
+import os
 
 from database import Base, get_db
 from main import app
 
-# 测试专用库：内存里，跑完就没了，不碰 booklist.db
+# 改成：测试专用库 booklist_test，每个测试前后建表/删表
 engine = create_engine(
-    "sqlite://",
-    connect_args={"check_same_thread": False},
-    poolclass=StaticPool,
+    os.environ.get("TEST_DATABASE_URL")
 )
 TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 

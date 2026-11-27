@@ -6,92 +6,227 @@
 <title>我的书单</title>
 <style>
   :root {
-    --bg: #f6f7f9;
-    --card: #fff;
-    --line: #e5e7eb;
-    --text: #1f2933;
-    --muted: #6b7280;
-    --brand: #2563eb;
-    --danger: #dc2626;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --card: #ffffff;
+    --brand: #4f46e5;
+    --brand-dark: #4338ca;
+    --danger: #e11d48;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
   }
+
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
+
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 15px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    margin: 0;
+    color: var(--ink);
+    font: 15px/1.65 "Inter", -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(1000px 600px at 10% -10%, #eef2ff 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 0%, #fdf2f8 0%, transparent 55%),
+      #f8fafc;
+    min-height: 100vh;
   }
-  .wrap { max-width: 780px; margin: 40px auto; padding: 0 16px; }
+
+  .shell { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* ---------- 通用 ---------- */
   .card {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    background: var(--card);
+    border: 1px solid rgba(226, 232, 240, .9);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
   }
-  h1 { font-size: 20px; margin: 0; }
-  .row { display: flex; gap: 8px; align-items: center; }
-  .spacer { flex: 1; }
-  input, select, button {
-    font: inherit; padding: 8px 10px; border-radius: 6px;
-    border: 1px solid var(--line); background: #fff; color: var(--text);
-  }
-  input:focus, select:focus { outline: 2px solid #bfdbfe; border-color: var(--brand); }
-  button {
-    cursor: pointer; background: var(--brand); color: #fff; border-color: var(--brand);
-  }
-  button:hover { filter: brightness(1.05); }
-  button.ghost { background: #fff; color: var(--text); border-color: var(--line); }
-  button.danger { background: #fff; color: var(--danger); border-color: #fecaca; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 500; font-size: 13px; }
-  tr:last-child td { border-bottom: none; }
+  .stack > * + * { margin-top: 14px; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .grow { flex: 1; min-width: 0; }
   .muted { color: var(--muted); font-size: 13px; }
-  .hidden { display: none; }
-  .err { color: var(--danger); font-size: 13px; min-height: 20px; }
-  .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: #3730a3; }
-  .tag.done { background: #ecfdf5; color: #065f46; }
-  .tag.reading { background: #fff7ed; color: #9a3412; }
-  .empty { text-align: center; color: var(--muted); padding: 32px 0; }
+  .hidden { display: none !important; }
+
+  h1 { font-size: 22px; letter-spacing: -.02em; margin: 0; font-weight: 650; }
+  h2 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+
+  /* ---------- 输入 ---------- */
+  input, select, button { font: inherit; }
+  input, select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: var(--ink);
+    transition: background .15s, box-shadow .15s, border-color .15s;
+  }
+  input::placeholder { color: #94a3b8; }
+  input:focus, select:focus {
+    outline: none;
+    background: #fff;
+    border-color: #c7d2fe;
+    box-shadow: 0 0 0 4px rgba(199, 210, 254, .45);
+  }
+  select { cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat; background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  /* ---------- 按钮 ---------- */
+  button {
+    border: none; border-radius: 10px; cursor: pointer;
+    padding: 11px 16px; font-weight: 550;
+    background: var(--brand); color: #fff;
+    transition: transform .08s, background .15s, box-shadow .15s;
+    box-shadow: 0 1px 2px rgba(79, 70, 229, .3);
+  }
+  button:hover { background: var(--brand-dark); }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button.ghost {
+    background: #fff; color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  button.ghost:hover { background: #f8fafc; }
+  button.link {
+    background: none; box-shadow: none; color: var(--muted);
+    padding: 6px 8px; font-weight: 500;
+  }
+  button.link:hover { background: rgba(15, 23, 42, .04); color: var(--ink); }
+  button.icon {
+    background: none; box-shadow: none; padding: 6px;
+    color: #94a3b8; border-radius: 8px; line-height: 0;
+  }
+  button.icon:hover { background: #fef2f2; color: var(--danger); }
+
+  /* ---------- 登录页 ---------- */
+  #authView {
+    max-width: 380px; margin: 8vh auto 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .brand .dot {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: 17px;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, .35);
+  }
+  .err { color: var(--danger); font-size: 13px; min-height: 18px; margin: 10px 0 0; }
+
+  /* ---------- 顶部栏 ---------- */
+  .topbar {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+  .who {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #fff; border-radius: 999px; padding: 5px 12px 5px 6px;
+    box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; color: var(--muted);
+  }
+  .who .avatar {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, #a5b4fc, #818cf8);
+    display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 600;
+  }
+
+  /* ---------- 书目 ---------- */
+  #bookList { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+
+  .book {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card);
+    border: 1px solid rgba(226, 232, 240, .9);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+    transition: box-shadow .15s, transform .15s, border-color .15s;
+    animation: rise .18s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+  .book:hover {
+    border-color: #c7d2fe;
+    box-shadow: 0 6px 20px rgba(79, 70, 229, .08);
+  }
+  .book .spine {
+    width: 4px; align-self: stretch; border-radius: 4px;
+    background: linear-gradient(180deg, #a5b4fc, #c7d2fe);
+  }
+  .book .info { flex: 1; min-width: 0; }
+  .book .t {
+    font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .book .a { color: var(--muted); font-size: 13px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .book select {
+    width: auto; padding: 7px 30px 7px 11px; font-size: 13px; border-radius: 8px;
+  }
+
+  /* ---------- 空状态 ---------- */
+  .empty { text-align: center; padding: 44px 0 36px; color: var(--muted); }
+  .empty .em { font-size: 34px; display: block; margin-bottom: 8px; opacity: .55; }
+
+  /* ---------- 分页 ---------- */
+  .pager { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  .pager .mid { color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 520px) {
+    .shell { padding: 24px 14px 60px; }
+    .card { padding: 16px; }
+    .book { flex-wrap: wrap; }
+    .book .info { flex-basis: 100%; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- 未登录 -->
+<div class="shell">
+
+  <!-- ============ 登录 ============ -->
   <div id="authView" class="card">
-    <h1 style="margin-bottom:16px">我的书单</h1>
-    <div class="row" style="margin-bottom:8px">
-      <input id="username" placeholder="用户名" autocomplete="username" style="flex:1">
-      <input id="password" type="password" placeholder="密码" autocomplete="current-password" style="flex:1">
+    <div class="brand">
+      <div class="dot">📚</div>
+      <h1>我的书单</h1>
     </div>
-    <div class="row">
-      <button id="loginBtn">登录</button>
-      <button id="registerBtn" class="ghost">注册新账号</button>
+
+    <div class="stack">
+      <div>
+        <input id="username" placeholder="用户名" autocomplete="username">
+      </div>
+      <div>
+        <input id="password" type="password" placeholder="密码" autocomplete="current-password">
+      </div>
+      <div class="row">
+        <button id="loginBtn" class="grow">登录</button>
+        <button id="registerBtn" class="ghost">注册</button>
+      </div>
+      <p class="err" id="authErr"></p>
+      <p class="muted" style="margin:0">用户名 3–20 字 · 密码 8–32 字</p>
     </div>
-    <p class="err" id="authErr"></p>
-    <p class="muted">用户名 3–20 字，密码 8–32 字。</p>
   </div>
 
-  <!-- 已登录 -->
+  <!-- ============ 主界面 ============ -->
   <div id="mainView" class="hidden">
-    <div class="card row">
+    <div class="topbar">
       <h1>我的书单</h1>
-      <div class="spacer"></div>
-      <span class="muted" id="who"></span>
-      <button class="ghost" id="logoutBtn">退出</button>
+      <div class="grow"></div>
+      <span class="who"><span class="avatar" id="avatar">?</span><span id="whoName"></span></span>
+      <button class="link" id="logoutBtn">退出</button>
     </div>
 
-    <div class="card">
-      <div class="row" style="margin-bottom:12px">
-        <input id="title" placeholder="书名" style="flex:2">
-        <input id="author" placeholder="作者" style="flex:1">
-        <select id="newStatus">
+    <!-- 添加 -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="row" style="flex-wrap:wrap">
+        <input id="title" class="grow" placeholder="书名" style="flex:2 1 180px">
+        <input id="author" class="grow" placeholder="作者" style="flex:1 1 120px">
+        <select id="newStatus" style="width:auto">
           <option value="想读">想读</option>
           <option value="在读">在读</option>
           <option value="读完">读完</option>
         </select>
         <button id="addBtn">添加</button>
       </div>
-      <div class="row">
-        <input id="q" placeholder="搜索书名或作者…" style="flex:1">
-        <select id="filterStatus">
+      <div class="row" style="margin-top:12px">
+        <input id="q" class="grow" placeholder="搜索书名或作者…">
+        <select id="filterStatus" style="width:auto">
           <option value="">全部状态</option>
           <option value="想读">想读</option>
           <option value="在读">在读</option>
@@ -101,21 +236,20 @@
       <p class="err" id="mainErr"></p>
     </div>
 
-    <div class="card">
-      <table>
-        <thead>
-          <tr><th>书名</th><th>作者</th><th style="width:110px">状态</th><th style="width:90px"></th></tr>
-        </thead>
-        <tbody id="bookBody"></tbody>
-      </table>
-      <div class="empty hidden" id="empty">还没有书，上面加一本。</div>
-      <div class="row" style="margin-top:16px">
-        <span class="muted" id="total"></span>
-        <div class="spacer"></div>
-        <button class="ghost" id="prevBtn">上一页</button>
-        <span class="muted" id="pageInfo"></span>
-        <button class="ghost" id="nextBtn">下一页</button>
-      </div>
+    <!-- 列表 -->
+    <div id="bookList"></div>
+
+    <div class="empty hidden" id="empty">
+      <span class="em">📖</span>
+      还没有书，上面加一本试试
+    </div>
+
+    <div class="pager">
+      <span class="mid" id="total"></span>
+      <div class="grow"></div>
+      <button class="ghost" id="prevBtn">上一页</button>
+      <span class="mid" id="pageInfo"></span>
+      <button class="ghost" id="nextBtn">下一页</button>
     </div>
   </div>
 
@@ -123,18 +257,19 @@
 
 <script>
 const PAGE_SIZE = 10;
+const STATUSES = ["想读", "在读", "读完"];
+
 let token = localStorage.getItem("token") || "";
 let skip = 0;
 let total = 0;
 
 const $ = (id) => document.getElementById(id);
-const STATUSES = ["想读", "在读", "读完"];
-
-function setErr(el, msg) { $(el).textContent = msg || ""; }
+const setErr = (el, msg) => { $(el).textContent = msg || ""; };
 
 async function api(path, options = {}) {
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   if (token) headers["Authorization"] = "Bearer " + token;
+
   const res = await fetch(path, { ...options, headers });
 
   if (res.status === 401) {
@@ -145,21 +280,20 @@ async function api(path, options = {}) {
 
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
+
   if (!res.ok) {
-    const detail = data && data.detail;
-    throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail || res.status));
+    const d = data && data.detail;
+    const msg = typeof d === "string" ? d
+      : Array.isArray(d) ? d.map(x => x.msg).join("；")
+      : "请求失败（" + res.status + "）";
+    throw new Error(msg);
   }
   return data;
 }
 
-function showAuth() {
-  $("authView").classList.remove("hidden");
-  $("mainView").classList.add("hidden");
-}
-function showMain() {
-  $("authView").classList.add("hidden");
-  $("mainView").classList.remove("hidden");
-}
+function showAuth() { $("authView").classList.remove("hidden"); $("mainView").classList.add("hidden"); }
+function showMain() { $("authView").classList.add("hidden"); $("mainView").classList.remove("hidden"); }
+
 function logout() {
   token = "";
   localStorage.removeItem("token");
@@ -174,12 +308,12 @@ async function doLogin() {
 
   try {
     const data = await api("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ username, password }),
+      method: "POST", body: JSON.stringify({ username, password }),
     });
     token = data.access_token;
     localStorage.setItem("token", token);
-    $("who").textContent = username;
+    $("whoName").textContent = username;
+    $("avatar").textContent = username.slice(0, 1).toUpperCase();
     showMain();
     await loadBooks();
   } catch (e) { setErr("authErr", e.message); }
@@ -202,32 +336,37 @@ async function loadBooks() {
   const q = $("q").value.trim();
   const status = $("filterStatus").value;
 
-  const params = new URLSearchParams({ skip: String(skip), limit: String(PAGE_SIZE) });
+  const params = new URLSearchParams({ skip, limit: PAGE_SIZE });
   if (q) params.set("q", q);
   if (status) params.set("status", status);
 
   try {
-    const data = await api("/books?" + params.toString());
+    const data = await api("/books?" + params);
     total = data.total;
     renderBooks(data.books);
   } catch (e) { setErr("mainErr", e.message); }
 }
 
 function renderBooks(books) {
-  const body = $("bookBody");
-  body.innerHTML = "";
+  const list = $("bookList");
+  list.innerHTML = "";
   $("empty").classList.toggle("hidden", books.length > 0);
 
   for (const b of books) {
-    const tr = document.createElement("tr");
+    const el = document.createElement("div");
+    el.className = "book";
 
-    const tdTitle = document.createElement("td");
-    tdTitle.textContent = b.title;
+    const spine = document.createElement("div");
+    spine.className = "spine";
 
-    const tdAuthor = document.createElement("td");
-    tdAuthor.textContent = b.author;
+    const info = document.createElement("div");
+    info.className = "info";
+    const t = document.createElement("div");
+    t.className = "t"; t.textContent = b.title; t.title = b.title;
+    const a = document.createElement("div");
+    a.className = "a"; a.textContent = b.author;
+    info.append(t, a);
 
-    const tdStatus = document.createElement("td");
     const select = document.createElement("select");
     for (const s of STATUSES) {
       const opt = document.createElement("option");
@@ -235,24 +374,31 @@ function renderBooks(books) {
       if (s === b.status) opt.selected = true;
       select.appendChild(opt);
     }
+    const TINT = {
+      "想读": { bg: "#eef2ff", fg: "#3730a3" },
+      "在读": { bg: "#fff7ed", fg: "#9a3412" },
+      "读完": { bg: "#ecfdf5", fg: "#065f46" }
+    };
+    const tint = TINT[b.status] || TINT["想读"];
+    select.style.background = tint.bg;
+    select.style.color = tint.fg;
+    select.style.fontWeight = "600";
     select.onchange = () => patchBook(b.id, { status: select.value });
-    tdStatus.appendChild(select);
 
-    const tdOp = document.createElement("td");
     const del = document.createElement("button");
-    del.className = "danger";
-    del.textContent = "删除";
+    del.className = "icon";
+    del.title = "删除";
+    del.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>';
     del.onclick = () => removeBook(b.id);
-    tdOp.appendChild(del);
 
-    tr.append(tdTitle, tdAuthor, tdStatus, tdOp);
-    body.appendChild(tr);
+    el.append(spine, info, select, del);
+    list.appendChild(el);
   }
 
   const from = total === 0 ? 0 : skip + 1;
   const to = Math.min(skip + PAGE_SIZE, total);
-  $("total").textContent = `共 ${total} 本`;
-  $("pageInfo").textContent = `${from}–${to}`;
+  $("total").textContent = "共 " + total + " 本";
+  $("pageInfo").textContent = from + "–" + to;
   $("prevBtn").disabled = skip === 0;
   $("nextBtn").disabled = to >= total;
 }
@@ -269,6 +415,7 @@ async function addBook() {
       body: JSON.stringify({ title, author, status: $("newStatus").value }),
     });
     $("title").value = ""; $("author").value = "";
+    $("title").focus();
     skip = 0;
     await loadBooks();
   } catch (e) { setErr("mainErr", e.message); }
@@ -292,11 +439,12 @@ async function removeBook(id) {
   } catch (e) { setErr("mainErr", e.message); }
 }
 
-// ---------- 事件绑定 ----------
+// ---------- 事件 ----------
 $("loginBtn").onclick = doLogin;
 $("registerBtn").onclick = doRegister;
 $("password").onkeydown = (e) => { if (e.key === "Enter") doLogin(); };
 $("addBtn").onclick = addBook;
+$("author").onkeydown = (e) => { if (e.key === "Enter") addBook(); };
 $("logoutBtn").onclick = logout;
 $("q").oninput = () => { skip = 0; loadBooks(); };
 $("filterStatus").onchange = () => { skip = 0; loadBooks(); };
@@ -308,12 +456,11 @@ $("nextBtn").onclick = () => { skip += PAGE_SIZE; loadBooks(); };
   if (!token) return showAuth();
   try {
     const me = await api("/auth/me");
-    $("who").textContent = me.username;
+    $("whoName").textContent = me.username;
+    $("avatar").textContent = me.username.slice(0, 1).toUpperCase();
     showMain();
     await loadBooks();
-  } catch {
-    showAuth();
-  }
+  } catch { showAuth(); }
 })();
 </script>
 </body>

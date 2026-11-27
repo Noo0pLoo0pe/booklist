@@ -54,3 +54,6 @@ test_main.http
 ###  补充提醒
 #
 #已经被 Git 跟踪过的文件，再写到 gitignore 里是 **不会自动取消跟踪 ** 的，要额外命令。
+
+#
+deploy.env

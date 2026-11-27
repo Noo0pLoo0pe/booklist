@@ -8,8 +8,13 @@ from database import Base, get_db
 from main import app
 
 # 改成：测试专用库 booklist_test，每个测试前后建表/删表
+TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
+
+if not TEST_DATABASE_URL:
+    raise RuntimeError("缺少 TEST_DATABASE_URL，在 .env 里加上测试库连接串")
+
 engine = create_engine(
-    os.environ.get("TEST_DATABASE_URL"),
+    TEST_DATABASE_URL,
     echo=True,
     pool_pre_ping=True,
     connect_args={"options": "-c timezone=UTC"},

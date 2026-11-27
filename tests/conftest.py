@@ -9,7 +9,10 @@ from main import app
 
 # 改成：测试专用库 booklist_test，每个测试前后建表/删表
 engine = create_engine(
-    os.environ.get("TEST_DATABASE_URL")
+    os.environ.get("TEST_DATABASE_URL"),
+    echo=True,
+    pool_pre_ping=True,
+    connect_args={"options": "-c timezone=UTC"},
 )
 TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
@@ -29,7 +32,9 @@ def _override_get_db():
         db.close()
 
 
-# 关键：把线上用的 get_db 换成测试库的
+# `app.dependency_overrides` 是 FastAPI **依赖覆盖**，专门给测试用：把真实的 `get_db` 依赖，替换成测试版的 `_override_get_db`。
+# - 左边 key：原来的依赖函数 `get_db`（业务代码里用来拿数据库会话，连真实库）
+# - 右边 value：替换函数 `_override_get_db`（测试用，一般返回**测试数据库的 session**
 app.dependency_overrides[get_db] = _override_get_db
 
 

@@ -121,8 +121,7 @@ booklist/
 │   └── test_*.py       5 条接口用例
 ├── Dockerfile          应用镜像
 ├── deploy.sh           服务器上一键部署（应用 + 数据库两个容器）
-├── deploy.env.example  部署参数模板（真实值放 deploy.env，不进 git）
-└── 部署复盘.md          架构图、踩过的坑、运维命令
+└── deploy.env.example  部署参数模板（真实值放 deploy.env，不进 git）
 ```
 
 ## 数据模型
@@ -202,9 +201,9 @@ python -m pytest -v
 
 ## 部署
 
-见 [`部署复盘.md`](部署复盘.md)。
+本地 `git push` → 服务器 `git pull` → `bash deploy.sh`。
 
-大概流程：本地 `git push` → 服务器 `git pull` → `bash deploy.sh`。
+`deploy.sh` 做四件事：拉 postgres 镜像、起数据库容器（带 volume）、构建应用镜像、重建应用容器（带 `--restart unless-stopped`）。重复执行是安全的。
 
 ## 已知限制
 

@@ -47,6 +47,8 @@ docker pull postgres:18
 
 # --------------------------- 3. 数据库 ---------------------------------------
 echo "==> 3/5 数据库容器"
+# 注意：postgres:18 的镜像要求挂在 /var/lib/postgresql，
+# 不是老版本的 /var/lib/postgresql/data（挂错会一直 Restarting）
 if docker inspect "$DB_CONTAINER" >/dev/null 2>&1; then
   echo "    已存在，启动它"
   docker start "$DB_CONTAINER" >/dev/null
@@ -56,7 +58,7 @@ else
     --network "$NETWORK" \
     -e POSTGRES_PASSWORD="$DB_PASSWORD" \
     -e POSTGRES_DB=booklist \
-    -v "$VOLUME":/var/lib/postgresql/data \
+    -v "$VOLUME":/var/lib/postgresql \
     --restart unless-stopped \
     postgres:18
   echo "    已创建"

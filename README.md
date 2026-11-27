@@ -139,6 +139,29 @@ users 1 ────── N book
 
 > 表名从 `user` 改成了 `users`：`user` 是 SQL 保留字，不加双引号会被当成"当前登录角色"这个内置函数。
 
+## 索引优化
+
+列表接口的查询是：
+
+```sql
+SELECT * FROM book WHERE owner_id = ? ORDER BY created_at DESC LIMIT 10;
+```
+
+在 2000 行数据下实测：
+
+| 索引 | 执行计划 | 扫描行数 | 耗时 |
+|---|---|---|---|
+| 只有单列 `ix_book_owner_id` | `Bitmap Heap Scan` + `Sort (top-N heapsort)` | 2000 | 0.62 ms |
+| 联合索引 `(owner_id, created_at)` | `Index Scan` | 10 | 0.06 ms |
+
+**快的不是"有索引"，而是"索引能同时满足过滤和排序"。**
+
+单列索引只能定位 `owner_id = 3` 的那 2000 行，排序还得在内存里做一次；
+联合索引 `(owner_id, created_at)` 在 B+ 树里就是"先按 owner_id 分组、组内按 created_at 有序"，
+所以过滤 + 排序 + `LIMIT 10` 一次完成，只读 10 行。
+
+索引定义在 `models.py` 的 `__table_args__` 里，建表时自动创建。
+
 ## 三个设计决策
 
 **① 为什么用 JWT，而不是服务端 session**

@@ -1,4 +1,4 @@
-from sqlalchemy import String, DateTime, ForeignKey
+from sqlalchemy import String, DateTime, ForeignKey, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from datetime import datetime, timezone
@@ -23,6 +23,13 @@ class Book(Base):
 
     owner: Mapped["User"] = relationship(back_populates="books")
 
+    # 联合索引：(owner_id, created_at)
+    #   列表查询是 WHERE owner_id = ? ORDER BY created_at DESC LIMIT 10
+    #   单列索引只能加速过滤，排序还要额外开销；联合索引让过滤+排序一次完成
+    #   注意末尾的逗号：__table_args__ 必须是元组，少了逗号它就是个普通对象
+    __table_args__ = (
+        Index("ix_book_owner_created", "owner_id", "created_at"),
+    )
 
 # 定义 User 表
 class User(Base):
